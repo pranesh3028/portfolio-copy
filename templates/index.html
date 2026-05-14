@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Hi, I'm Rakshana Thangaraj 👋</h1>
+    <p>Computer science & engineering | Full Stack Developer</p>
+</header>
+
+
+<section class="about">
+    <h2>About Me</h2>
+
+    <p>
+        Hi, I'm Rakshana Thangaraj, a passionate Full Stack Developer 
+        and Cybersecurity enthusiast. I enjoy building modern web 
+        applications and smart technology projects using Python, Django, 
+        HTML, CSS, and JavaScript.
+    </p>
+
+    <p>
+        I have worked on innovative projects related to IoT, AI, and 
+        web development, including smart agriculture systems, ESP32-based 
+        automation projects, and student loan management systems.
+    </p>
+
+    <p>
+        My goal is to create impactful and user-friendly digital solutions 
+        while continuously improving my technical and problem-solving skills.
+    </p>
+</section>
+
+<section class="skills">
+    <h2>Skills</h2>
+    <div class="bar">Python <span>90%</span></div>
+    <div class="bar">Django <span>85%</span></div>
+    <div class="bar">JavaScript <span>75%</span></div>
+</section>
+
+<section class="projects">
+    <h2>Projects</h2>
+
+    {% for project in projects %}
+    <div class="card">
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+        <a href="{{ project.link }}">View</a>
+    </div>
+    {% endfor %}
+</section>
+
+<section class="contact">
+    <h2>Contact Me</h2>
+
+    <p>
+        📧 Email:
+        <a href="mailto:rakshanathangaraj1201@gmail.com">
+            rakshanathangaraj1201@gmail.com
+        </a>
+    </p>
+
+    <p>
+        📱 Contact:
+        <a href="tel:6383241910">
+            6383241910
+        </a>
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="name" placeholder="Name" required>
+
+        <input type="email" name="email" placeholder="Email" required>
+
+        <textarea name="message" placeholder="Message"></textarea>
+
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+</body>
+</html>
